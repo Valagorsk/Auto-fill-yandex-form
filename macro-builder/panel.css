@@ -1,0 +1,398 @@
+:root {
+  --bg: #14151a;
+  --panel: #1c1e26;
+  --panel-2: #20222c;
+  --border: #2a2d38;
+  --text: #e8e6e1;
+  --muted: #8b8d98;
+  --accent: #ff8c42;
+  --accent-dim: rgba(255, 140, 66, 0.15);
+  --success: #5ec98d;
+  --danger: #ff5c5c;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  /* Цвета типов блоков — каждый тип шага имеет свой сигнальный цвет,
+     как разные модули на монтажной плате. */
+  --clr-click: #ff8c42;
+  --clr-click-dim: rgba(255, 140, 66, 0.13);
+  --clr-pause: #56b6ff;
+  --clr-pause-dim: rgba(86, 182, 255, 0.13);
+  --clr-random: #b98bff;
+  --clr-random-dim: rgba(185, 139, 255, 0.13);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.brand { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.brand-mark { color: var(--accent); font-size: 16px; }
+.brand-name { letter-spacing: 0.2px; }
+
+.tab-status {
+  font-size: 11px;
+  color: var(--muted);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+section { padding: 10px 14px; }
+
+.macro-select-row {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.backup-row {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-top: 0;
+}
+
+.backup-row .btn { font-size: 11.5px; padding: 6px 8px; }
+
+.single-backup-row {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.btn.small { font-size: 11px; padding: 6px 8px; }
+
+.btn.accent2 {
+  background: var(--clr-random-dim);
+  border-color: var(--clr-random);
+  color: var(--clr-random);
+}
+
+.random-active-row {
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-2);
+}
+
+.random-active-info {
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.random-active-info #randomCount {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.random-active-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.random-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.random-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text);
+  background: var(--panel);
+  border-radius: 4px;
+  padding: 3px 6px;
+}
+
+.random-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.name-row { border-bottom: 1px solid var(--border); }
+
+select, input[type="text"] {
+  width: 100%;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: var(--sans);
+}
+
+select:focus, input:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.icon-btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+.icon-btn:hover { color: var(--danger); border-color: var(--danger); }
+
+.steps-panel {
+  flex: 1;
+  border-bottom: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.steps-header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+
+.steps-count {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: 10px;
+  padding: 1px 8px;
+  font-weight: 600;
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2px;
+  position: relative;
+}
+
+.empty-hint {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 20px 0;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  margin-top: 4px;
+}
+
+/* ---- Блок-модуль шага ---- */
+
+.step {
+  --block-clr: var(--clr-click);
+  --block-clr-dim: var(--clr-click-dim);
+  position: relative;
+  display: flex;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+
+.step[data-type="pause"] { --block-clr: var(--clr-pause); --block-clr-dim: var(--clr-pause-dim); }
+.step[data-type="random"] { --block-clr: var(--clr-random); --block-clr-dim: var(--clr-random-dim); }
+
+/* Рельс — вертикальная линия, соединяющая узлы, как шина на монтажной плате */
+.step-rail {
+  flex-shrink: 0;
+  width: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-node {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--panel-2);
+  border: 1.5px solid var(--block-clr);
+  color: var(--block-clr);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+  flex-shrink: 0;
+  z-index: 1;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.step-wire {
+  flex: 1;
+  width: 2px;
+  background: linear-gradient(var(--border), var(--border));
+  margin-top: 2px;
+  min-height: 8px;
+}
+
+.step:last-child .step-wire { display: none; }
+
+.step.status-running .step-node {
+  background: var(--block-clr);
+  color: var(--bg);
+  animation: pulse-node 1s ease-in-out infinite;
+}
+.step.status-done .step-node { background: var(--success); border-color: var(--success); color: var(--bg); }
+.step.status-error .step-node { background: var(--danger); border-color: var(--danger); color: var(--bg); }
+
+@keyframes pulse-node {
+  0%, 100% { box-shadow: 0 0 0 3px var(--bg); }
+  50% { box-shadow: 0 0 0 5px var(--block-clr-dim); }
+}
+
+/* Карточка блока */
+.step-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 9px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--block-clr);
+  border-radius: 8px;
+  padding: 8px 9px;
+}
+
+.step-icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--block-clr-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--block-clr);
+}
+
+.step-icon svg { width: 15px; height: 15px; }
+
+.step-content { flex: 1; min-width: 0; }
+
+.step-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.step-meta {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--block-clr);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.step-detail {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  word-break: break-all;
+  background: var(--panel);
+  border-radius: 4px;
+  padding: 3px 6px;
+  display: block;
+  max-width: 100%;
+}
+
+.step-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+  justify-content: center;
+}
+
+.step-actions button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+  padding: 3px 4px;
+  border-radius: 4px;
+}
+.step-actions button:hover { color: var(--text); background: var(--panel); }
+.step-actions button.remove:hover { color: var(--danger); }
+
+.add-row, .run-row {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter 0.1s ease;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.15); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn.primary { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+.btn.success { background: rgba(94,201,141,0.15); border-color: var(--success); color: var(--success); }
+.btn.danger { background: rgba(255,92,92,0.15); border-color: var(--danger); color: var(--danger); }
+.btn.ghost { background: transparent; }
+
+.log-panel {
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.log-header {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+}
+
+.log {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.log .line.ok { color: var(--success); }
+.log .line.err { color: var(--danger); }
+.log .line.info { color: var(--muted); }

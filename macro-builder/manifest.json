@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Конструктор макросов для форм",
+  "version": "1.0.0",
+  "description": "Записывайте последовательности кликов и пауз по кнопкам на странице и воспроизводите их одним нажатием.",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "Открыть конструктор макросов"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

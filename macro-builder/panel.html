@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Конструктор макросов</title>
+<link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">▸</span>
+      <span class="brand-name">Конструктор макросов</span>
+    </div>
+    <div id="tabStatus" class="tab-status">вкладка не определена</div>
+  </header>
+
+  <section class="macro-select-row">
+    <select id="macroSelect">
+      <option value="">— новый макрос —</option>
+    </select>
+    <button id="deleteMacroBtn" class="icon-btn" title="Удалить макрос">🗑</button>
+  </section>
+
+  <section class="backup-row">
+    <button id="exportBtn" class="btn ghost">⭳ Экспорт всех</button>
+    <button id="importBtn" class="btn ghost">⭱ Импорт</button>
+    <input type="file" id="importFile" accept="application/json" hidden />
+  </section>
+
+  <section class="name-row">
+    <input id="macroName" type="text" placeholder="Название макроса (например, «Отправить форму»)" />
+  </section>
+
+  <section class="single-backup-row">
+    <button id="exportOneBtn" class="btn ghost small">⭳ Экспорт этого макроса</button>
+    <button id="importOneBtn" class="btn ghost small">⭱ Импорт макроса</button>
+    <input type="file" id="importOneFile" accept="application/json" hidden />
+  </section>
+
+  <section class="steps-panel">
+    <div class="steps-header">
+      <span>Шаги</span>
+      <span id="stepsCount" class="steps-count">0</span>
+    </div>
+    <ol id="stepsList" class="steps-list">
+      <li class="empty-hint" id="emptyHint">Шагов пока нет. Добавьте первый шаг ниже.</li>
+    </ol>
+  </section>
+
+  <section class="add-row">
+    <button id="addClickBtn" class="btn primary">＋ Клик по элементу</button>
+    <button id="addPauseBtn" class="btn">＋ Пауза</button>
+    <button id="addRandomBtn" class="btn accent2">🎲 Рандом</button>
+  </section>
+
+  <section id="randomActiveRow" class="random-active-row" hidden>
+    <div class="random-active-info">
+      Выбрано вариантов: <span id="randomCount">0</span>. Кликайте по нужным ответам на странице.
+    </div>
+    <div class="random-active-buttons">
+      <button id="randomDoneBtn" class="btn success">✓ Готово</button>
+      <button id="randomCancelBtn" class="btn danger">✕ Отмена</button>
+    </div>
+  </section>
+
+  <section class="run-row">
+    <button id="saveBtn" class="btn ghost">Сохранить</button>
+    <button id="runBtn" class="btn success">▶ Запустить</button>
+    <button id="stopBtn" class="btn danger" disabled>⏹ Стоп</button>
+  </section>
+
+  <section class="log-panel">
+    <div class="log-header">Журнал выполнения</div>
+    <div id="log" class="log"></div>
+  </section>
+
+  <script src="panel.js"></script>
+</body>
+</html>
